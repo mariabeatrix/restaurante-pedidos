@@ -1,0 +1,357 @@
+@import url("https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap");
+
+:root {
+  --papel: #f3e7cc;
+  --papel-claro: #fbf4e2;
+  --tinta: #2b1d14;
+  --sertao: #b8402a;
+  --anil: #1f3a68;
+  --ocre: #e0a02b;
+  --caatinga: #4f6b2c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--papel);
+  background-image: radial-gradient(rgba(43, 29, 20, 0.08) 1px, transparent 1px);
+  background-size: 7px 7px;
+  color: var(--tinta);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 17px;
+}
+
+button, input, label { font-family: inherit; }
+
+/* Cabeçalho */
+.cabecalho {
+  background: var(--tinta);
+  color: var(--papel);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  border-bottom: 4px solid var(--ocre);
+}
+.cabecalho h1 {
+  margin: 0;
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Faixa de listras, como o acabamento das capas de cordel */
+.faixa {
+  height: 22px;
+  background: repeating-linear-gradient(45deg, var(--sertao) 0 10px, var(--ocre) 10px 20px);
+  border-bottom: 3px solid var(--tinta);
+}
+
+main { padding: 32px; max-width: 1120px; margin: 0 auto; }
+
+/* Cartões com contorno e sombra dura */
+.cartao {
+  background: var(--papel-claro);
+  border: 3px solid var(--tinta);
+  box-shadow: 8px 8px 0 var(--tinta);
+  padding: 28px;
+}
+.cartao.estreito { max-width: 480px; margin: 24px auto; }
+.cartao h2 {
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-weight: 400;
+  font-size: 26px;
+  margin: 0 0 18px;
+  color: var(--anil);
+}
+
+/* Tela inicial */
+.inicio { text-align: center; padding: 48px 0 24px; }
+.boas-vindas { font-size: 24px; font-style: italic; margin: 0 0 40px; }
+.escolhas { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; }
+.escolha {
+  width: 260px;
+  min-height: 150px;
+  border: 3px solid var(--tinta);
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: 24px;
+  color: var(--papel-claro);
+  cursor: pointer;
+  box-shadow: 8px 8px 0 var(--tinta);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.escolha:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--tinta); }
+.escolha:active { transform: translate(6px, 6px); box-shadow: 2px 2px 0 var(--tinta); }
+.escolha.cliente { background: var(--caatinga); }
+.escolha.equipe { background: var(--anil); }
+
+/* Botões */
+.botao-principal {
+  background: var(--sertao);
+  color: var(--papel-claro);
+  border: 3px solid var(--tinta);
+  box-shadow: 4px 4px 0 var(--tinta);
+  padding: 12px 22px;
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: 16px;
+  cursor: pointer;
+}
+.botao-principal:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--tinta); }
+.botao-principal:disabled { background: #bfae92; cursor: wait; }
+
+.link {
+  background: none;
+  border: 2px solid var(--papel-claro);
+  color: var(--papel-claro);
+  padding: 6px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-secundario {
+  background: var(--papel-claro);
+  color: var(--tinta);
+  border: 3px solid var(--tinta);
+  box-shadow: 3px 3px 0 var(--tinta);
+  padding: 8px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Formulários */
+.formulario { display: grid; gap: 16px; }
+.formulario label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.formulario input {
+  padding: 12px;
+  border: 3px solid var(--tinta);
+  background: #fff;
+  font-size: 17px;
+}
+.formulario input:focus,
+.campo-grande:focus,
+.item input:focus { outline: none; background: #fff8dc; }
+
+.campo-grande {
+  width: 100%;
+  padding: 14px;
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: 24px;
+  text-align: center;
+  border: 3px solid var(--tinta);
+  background: #fff;
+}
+
+.erro {
+  background: #f6d7cc;
+  border: 3px solid var(--sertao);
+  color: #6e1f10;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+
+/* Cardápio */
+.colunas-cardapio { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.colunas-cardapio h3 {
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-weight: 400;
+  font-size: 19px;
+  color: var(--sertao);
+  margin: 0 0 12px;
+  border-bottom: 3px solid var(--ocre);
+  padding-bottom: 6px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 2px dotted var(--tinta);
+}
+.item strong { display: block; }
+.item small { color: var(--anil); font-weight: 600; }
+.item input {
+  width: 72px;
+  padding: 8px;
+  border: 3px solid var(--tinta);
+  background: #fff;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.rodape-pedido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 3px solid var(--tinta);
+  font-size: 20px;
+}
+
+/* Acompanhamento do cliente */
+.etapas {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0 28px;
+}
+.etapas li {
+  flex: 1;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #8c7a66;
+}
+.etapas .bolinha {
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 8px;
+  line-height: 38px;
+  border: 3px solid var(--tinta);
+  background: #e9dcc0;
+  color: var(--tinta);
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: 18px;
+}
+.etapas .feito .bolinha { background: var(--caatinga); color: var(--papel-claro); }
+.etapas .atual { color: var(--sertao); }
+.etapas .atual .bolinha { background: var(--ocre); }
+
+.status-destaque {
+  background: var(--ocre);
+  border: 3px solid var(--tinta);
+  padding: 16px 20px;
+  box-shadow: 5px 5px 0 var(--tinta);
+}
+.status-destaque p { margin: 0; font-size: 18px; font-weight: 600; }
+.status-destaque .contagem {
+  margin-top: 8px;
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: 28px;
+}
+
+/* Painel da equipe */
+.barra-painel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+.barra-painel h2 {
+  margin: 0;
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-weight: 400;
+  color: var(--anil);
+}
+
+.colunas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.coluna {
+  background: var(--papel-claro);
+  border: 3px solid var(--tinta);
+  box-shadow: 6px 6px 0 var(--tinta);
+  padding: 18px;
+  min-height: 240px;
+}
+.coluna h3 {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--tinta);
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-weight: 400;
+  font-size: 21px;
+}
+.coluna:nth-child(1) h3 { color: var(--sertao); }
+.coluna:nth-child(2) h3 { color: var(--caatinga); }
+.coluna:nth-child(3) h3 { color: var(--anil); }
+
+.pedido {
+  background: #fff;
+  border: 2px solid var(--tinta);
+  padding: 12px;
+  margin-bottom: 14px;
+}
+.pedido h4 { margin: 0 0 8px; font-size: 17px; }
+.pedido ul { padding-left: 18px; margin: 8px 0 12px; }
+.pedido button {
+  background: var(--anil);
+  color: var(--papel-claro);
+  border: 2px solid var(--tinta);
+  box-shadow: 3px 3px 0 var(--tinta);
+  padding: 7px 12px;
+  margin: 4px 6px 0 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pedido button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--tinta); }
+.pedido button:disabled {
+  background: #cfc2aa;
+  color: #6b5a48;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Selos de status */
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border: 2px solid var(--tinta);
+  background: var(--papel-claro);
+  color: var(--tinta);
+  transform: rotate(-2deg);
+  margin-bottom: 8px;
+}
+.badge.RECEBIDO { background: var(--ocre); }
+.badge.EM_PREPARACAO { background: var(--anil); color: var(--papel-claro); }
+.badge.PRONTO { background: var(--caatinga); color: var(--papel-claro); }
+.badge.ENTREGUE { background: #cfc2aa; }
+
+.log {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 62vh;
+  overflow-y: auto;
+  font-size: 15px;
+}
+.log li {
+  padding: 9px 0;
+  border-bottom: 2px dotted var(--tinta);
+  line-height: 1.4;
+}
+.log strong {
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--sertao);
+  margin-right: 6px;
+}
+
+@media (max-width: 860px) {
+  main { padding: 20px; }
+  .colunas, .colunas-cardapio { grid-template-columns: 1fr; }
+  .escolha { width: 100%; }
+}

@@ -355,3 +355,187 @@ main { padding: 32px; max-width: 1120px; margin: 0 auto; }
   .colunas, .colunas-cardapio { grid-template-columns: 1fr; }
   .escolha { width: 100%; }
 }
+
+/* ---------- Site do cliente ---------- */
+
+.destaques {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 28px;
+  margin-bottom: 32px;
+}
+.destaque-prato h2 { margin-bottom: 6px; }
+.destaque-prato p { margin: 0 0 14px; }
+.destaque-prato .foto { height: 260px; margin-bottom: 14px; }
+
+.rodape-destaque {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.rodape-destaque strong { font-size: 22px; color: var(--anil); }
+
+.promocao { background: var(--ocre); }
+.promocao h2 { color: var(--tinta); }
+.promocao p { font-size: 18px; font-weight: 600; }
+
+.selo {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  border: 2px solid var(--tinta);
+  background: var(--sertao);
+  color: var(--papel-claro);
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+.promocao .selo { background: var(--tinta); }
+
+.foto {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border: 3px solid var(--tinta);
+  background: #e9dcc0;
+}
+.sem-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  font-family: "Alfa Slab One", Georgia, serif;
+  color: var(--anil);
+}
+
+.titulo-secao {
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-weight: 400;
+  font-size: 26px;
+  color: var(--anil);
+  margin: 8px 0 16px;
+}
+
+.subtitulo {
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-weight: 400;
+  font-size: 19px;
+  color: var(--sertao);
+  margin: 18px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--ocre);
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px;
+}
+
+.prato-card {
+  background: #fff;
+  border: 3px solid var(--tinta);
+  box-shadow: 5px 5px 0 var(--tinta);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.prato-info strong { display: block; font-size: 17px; }
+.prato-info small { color: var(--anil); font-weight: 700; }
+
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.stepper button {
+  width: 42px;
+  height: 38px;
+  border: 3px solid var(--tinta);
+  background: var(--caatinga);
+  color: var(--papel-claro);
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: 20px;
+  cursor: pointer;
+}
+.stepper button:disabled {
+  background: #cfc2aa;
+  color: #6b5a48;
+  cursor: not-allowed;
+}
+.stepper span {
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: 22px;
+  min-width: 40px;
+  text-align: center;
+}
+
+.resumo { list-style: none; padding: 0; margin: 0 0 18px; }
+.resumo li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 2px dotted var(--tinta);
+}
+
+.fechamento { display: grid; gap: 16px; }
+.fechamento label {
+  display: grid;
+  gap: 6px;
+  max-width: 260px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.fechamento input {
+  padding: 12px;
+  border: 3px solid var(--tinta);
+  background: #fff;
+  font-size: 18px;
+}
+
+.pedido-cliente { margin-bottom: 26px; }
+.cabecalho-pedido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.cabecalho-pedido h3 {
+  margin: 0;
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-weight: 400;
+  font-size: 20px;
+  color: var(--anil);
+}
+.link-simples {
+  background: none;
+  border: none;
+  color: var(--sertao);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.itens-pedido { margin: 16px 0 0; padding-left: 20px; }
+
+.sucesso {
+  background: #e3f1d8;
+  border: 3px solid var(--caatinga);
+  color: #2d4a1a;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .destaques { grid-template-columns: 1fr; }
+}
+
+.prato-info { flex: 1; }

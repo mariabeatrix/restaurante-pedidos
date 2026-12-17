@@ -40,9 +40,8 @@ Para parar, rode `docker compose down`. Para apagar também os dados do banco, r
 
 ## Como usar
 
-- **Cliente:** escolha "Sou cliente", informe o número da mesa, monte o pedido e acompanhe. O status muda sozinho a cada 20 segundos: Na fila, Em preparo, Pronto e Entregue.
-- **Equipe:** escolha "Sou funcionário" e entre com o número e a senha definidos no `.env`. No painel, a cozinha marca os itens em preparo e avisa quando o pedido está pronto, e o garçom confirma a entrega. Os botões funcionam junto com a automação, e o pedido sai da fila ao ser entregue.
-
+- **Cliente:** acesse http://localhost:3000. Escolha os itens, informe a mesa e envie o pedido. Você pode fazer quantos pedidos quiser, e cada um aparece em "Meus pedidos" com o andamento.
+- **Equipe:** acesse http://localhost:3000/funcionario.html e entre com o número e a senha definidos no `.env`.
 ## Testes unitários
 
 ```bash

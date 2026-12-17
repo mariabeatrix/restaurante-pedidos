@@ -31,7 +31,7 @@ public class AutenticacaoService {
     public AutenticacaoService(@Value("${app.seguranca.funcionario.numero}") String numero,
                                @Value("${app.seguranca.funcionario.senha}") String senha) {
         this.numeroFuncionario = numero;
-        this.hashSenha = encoder.encode(senha); // a senha em texto não fica guardada
+        this.hashSenha = encoder.encode(senha);
     }
 
     public String entrar(String numero, String senha) {

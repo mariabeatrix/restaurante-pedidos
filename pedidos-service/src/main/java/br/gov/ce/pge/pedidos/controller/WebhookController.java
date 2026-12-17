@@ -39,7 +39,7 @@ public class WebhookController {
     
     @GetMapping(value = "/eventos", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public SseEmitter eventos() {
-        SseEmitter emitter = new SseEmitter(0L); // 0 = sem timeout
+        SseEmitter emitter = new SseEmitter(0L);
         ouvintes.add(emitter);
         emitter.onCompletion(() -> ouvintes.remove(emitter));
         emitter.onTimeout(() -> ouvintes.remove(emitter));

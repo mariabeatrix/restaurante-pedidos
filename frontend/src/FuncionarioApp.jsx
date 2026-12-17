@@ -75,7 +75,6 @@ function PainelFuncionario({ token, onSair }) {
 
   useEffect(() => {
     carregarFila();
-    // O canal em tempo real recebe o token pela URL, porque o EventSource não aceita cabeçalhos
     const canal = new EventSource(`${API}/webhook/eventos?token=${encodeURIComponent(token)}`);
     canal.addEventListener("status", (msg) => {
       const evento = JSON.parse(msg.data);
@@ -177,7 +176,6 @@ function PainelFuncionario({ token, onSair }) {
 
 export default function FuncionarioApp() {
   const [token, setToken] = useState("");
-  // O token fica só na memória: ao recarregar a página, é preciso entrar de novo
   const sair = useCallback(() => setToken(""), []);
 
   return (

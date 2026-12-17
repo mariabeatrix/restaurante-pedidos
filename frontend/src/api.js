@@ -1,4 +1,3 @@
-// Endereço da API: usa o mesmo computador pelo qual o site foi aberto (localhost ou IP da rede)
 export const API = `http://${window.location.hostname}:8080`;
 
 export const ETAPAS = [
@@ -39,8 +38,6 @@ function mensagemPadrao(status) {
   if (status === 409) return "Essa ação não é permitida agora.";
   return "Algo deu errado. Tente de novo.";
 }
-
-// O Java envia datas com mais casas decimais do que o JavaScript aceita
 export function lerData(iso) {
   return new Date(iso.replace(/(\.\d{3})\d+/, "$1")).getTime();
 }
@@ -48,8 +45,6 @@ export function lerData(iso) {
 export function formatarPreco(valor) {
   return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
-
-// "Baião de Dois" -> "baiao-de-dois.jpg"
 export function fotoDoProduto(nome) {
   const slug = nome
     .normalize("NFD")

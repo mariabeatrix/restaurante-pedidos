@@ -41,7 +41,7 @@ Para parar, rode `docker compose down`. Para apagar também os dados do banco, r
 ## Como usar
 
 - **Cliente:** acesse http://localhost:3000. Escolha os itens, informe a mesa e envie o pedido. Você pode fazer quantos pedidos quiser, e cada um aparece em "Meus pedidos" com o andamento.
-- **Equipe:** acesse http://localhost:3000/funcionario.html e entre com o número e a senha definidos no `.env`.
+- **Equipe:** acesse http://localhost:3000/funcionario.html e entre com o número e a senha definidos no `.env`.H
 ## Testes unitários
 
 ```bash

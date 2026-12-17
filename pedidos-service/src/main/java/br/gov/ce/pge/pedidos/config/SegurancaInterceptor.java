@@ -31,11 +31,9 @@ public class SegurancaInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest req, HttpServletResponse res, Object handler)
             throws Exception {
         if ("OPTIONS".equalsIgnoreCase(req.getMethod())) {
-            return true; // pré-verificação do navegador (CORS)
+            return true;
         }
         String caminho = req.getRequestURI();
-
-        // Webhook: só aceita quem conhece o segredo (comparação em tempo constante)
         if (caminho.startsWith("/webhook/status")) {
             String recebido = req.getHeader("X-Webhook-Token");
             if (recebido != null && MessageDigest.isEqual(
@@ -60,6 +58,6 @@ public class SegurancaInterceptor implements HandlerInterceptor {
         if (cabecalho != null && cabecalho.startsWith("Bearer ")) {
             return cabecalho.substring(7);
         }
-        return req.getParameter("token"); // usado pelo canal de tempo real (SSE)
+        return req.getParameter("token");
     }
 }

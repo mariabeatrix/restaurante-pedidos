@@ -34,7 +34,7 @@ public class AutomacaoService {
         Instant agora = Instant.now();
         for (Pedido pedido : pedidoRepository.findByStatusNotOrderByCriadoEmAsc(StatusPedido.ENTREGUE)) {
             if (Duration.between(pedido.getUltimaMudanca(), agora).compareTo(tempoPorEtapa) < 0) {
-                continue; // essa etapa ainda não terminou
+                continue;
             }
             switch (pedido.getStatus()) {
                 case RECEBIDO -> {

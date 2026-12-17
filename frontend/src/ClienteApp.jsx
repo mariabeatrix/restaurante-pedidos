@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import { ETAPAS, chamar, fotoDoProduto, formatarPreco, lerData } from "./api.js";
 
 const RESTAURANTE = "Sabor do Sertão";
-
-// Edite aqui o prato do dia e a promoção. O nome do prato precisa ser igual ao do cardápio.
 const PRATO_DO_DIA = {
   nome: "Baião de Dois",
   descricao: "Arroz, feijão verde e queijo coalho, servido quentinho na hora.",

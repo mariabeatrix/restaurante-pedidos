@@ -20,13 +20,13 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) {
         if (produtoRepository.count() > 0) {
-            return; // já populado
+            return;
         }
         produtoRepository.saveAll(List.of(
-                new Produto("Baião de Dois", Produto.Tipo.PRATO, new BigDecimal("36.50")),            // id 1
+                new Produto("Baião de Dois", Produto.Tipo.PRATO, new BigDecimal("36.50")),
                 new Produto("Carne de Sol com Macaxeira", Produto.Tipo.PRATO, new BigDecimal("52.00")),
                 new Produto("Moqueca de Peixe", Produto.Tipo.PRATO, new BigDecimal("58.00")),
-                new Produto("Suco de Cajá", Produto.Tipo.BEBIDA, new BigDecimal("9.00")),             // id 4
+                new Produto("Suco de Cajá", Produto.Tipo.BEBIDA, new BigDecimal("9.00")),
                 new Produto("Caipirinha", Produto.Tipo.BEBIDA, new BigDecimal("18.00")),
                 new Produto("Água de Coco", Produto.Tipo.BEBIDA, new BigDecimal("7.00"))
         ));

@@ -43,7 +43,6 @@ public class Pedido {
     private List<ItemPedido> itens = new ArrayList<>();
 
     protected Pedido() {
-        // exigido pelo JPA
     }
 
     public Pedido(int mesa) {

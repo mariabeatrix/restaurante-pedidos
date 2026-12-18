@@ -1,4 +1,4 @@
-export const API = `http://${window.location.hostname}:8080`;
+export const API = "/api";
 
 export const ETAPAS = [
   { chave: "RECEBIDO", nome: "Na fila", frase: "Seu pedido chegou e aguarda a cozinha." },
